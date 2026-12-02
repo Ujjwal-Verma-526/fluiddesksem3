@@ -358,4 +358,361 @@ change of absolute KE (dynamic part) + change of centrifugal energy + change of 
       },
     ],
   },
+  /* ======================================================================= */
+  /* November 2025: six questions of 8 marks, "Attempt any five". Own layout,  */
+  /* so it carries a `format` instead of following scheme.ts.                  */
+  /* ======================================================================= */
+  {
+    id: 'official-2025',
+    kind: 'official',
+    title: 'End Term Examination, November 2025',
+    session: 'November 2025',
+    blurb: 'The latest real paper: six questions, answer any five. Euler equation, pipe flow, manometers, Buckingham, jets, viscometers and metacentre.',
+    sourceFile: 'source/endsem-nov-2025-page-1.jpeg and page-2.jpeg',
+    format: {
+      attempt: 5,
+      maxMarks: 40,
+      note: ['Attempt any five Questions.'],
+      course: 'ME205 Fluid Mechanics & Machines',
+    },
+    questions: [
+      /* ---------------------------------------------------------------- Q1 */
+      {
+        number: 1,
+        parts: [
+          {
+            id: 'o25-1a',
+            label: 'a',
+            marks: 6,
+            co: 'CO-5',
+            prompt: md`Derive the expression for Euler Energy equation for fluid machines. How you can classify fluid machines.`,
+            topicIds: ['u6-euler'],
+            answer: md`**Euler energy equation.** Assume steady flow, uniform velocities at inlet (1) and outlet (2), and no losses. Let the fluid enter the rotor at radius $r_1$ with absolute velocity $V_1$ (whirl component $V_{w1}$) and leave at $r_2$ with $V_{w2}$, discharge $Q$.
+
+Angular momentum per second at inlet $= \rho Q V_{w1} r_1$; at outlet $= \rho Q V_{w2} r_2$. Torque on the rotor (rate of change of angular momentum):
+$$T = \rho Q\,(V_{w1}r_1 - V_{w2}r_2)$$
+Power $= T\omega$ with $u = \omega r$:
+$$P = \rho Q\,(V_{w1}u_1 - V_{w2}u_2)$$
+Energy given to the rotor per unit weight of fluid (Euler head):
+$$E = \frac{P}{\rho g Q} = \frac{V_{w1}u_1 - V_{w2}u_2}{g}$$
+(for a pump the sign reverses: $E = (V_{w2}u_2 - V_{w1}u_1)/g$).
+
+From a velocity triangle $V_r^2 = V^2 + u^2 - 2uV_w$, so $uV_w = \tfrac12(V^2 + u^2 - V_r^2)$ and
+$$E = \frac{V_1^2 - V_2^2}{2g} + \frac{u_1^2 - u_2^2}{2g} + \frac{V_{r2}^2 - V_{r1}^2}{2g}$$
+The three terms are the change of kinetic energy, the centrifugal effect and the change of relative kinetic energy, i.e. the energy exchanged as velocity and pressure.
+
+**Classification of fluid machines**
+- *By energy transfer:* **turbines** (fluid gives energy to the shaft) and **pumps/compressors** (shaft gives energy to the fluid).
+- *By principle:* **positive displacement** (reciprocating, gear, vane) and **rotodynamic** (Euler equation applies).
+- *By flow direction through the rotor:* **radial**, **axial** and **mixed** flow.
+- *By action (turbines):* **impulse** (Pelton: only kinetic energy changes, atmospheric pressure at the runner) and **reaction** (Francis, Kaplan: both pressure and velocity change).
+- *By fluid:* **hydraulic** (incompressible) and **thermal** (compressible).`,
+            scheme: [
+              { marks: 3, for: 'Derivation: angular momentum, torque, power and Euler head E = (Vw1u1 − Vw2u2)/g with assumptions' },
+              { marks: 1, for: 'Energy form from the velocity triangles (or pump sign convention)' },
+              { marks: 2, for: 'Classification of fluid machines (turbine/pump, positive displacement/rotodynamic, radial/axial/mixed, impulse/reaction)' },
+            ],
+          },
+          {
+            id: 'o25-1b',
+            label: 'b',
+            marks: 2,
+            co: 'CO-1',
+            prompt: md`In the two dimensional incompressible flow in x-y plane, the potential function is 2xy. Also find out the corresponding velocity stream function.`,
+            topicIds: ['u1-potential-functions'],
+            answer: md`With $\phi = 2xy$ (this desk follows Bansal: $u = -\partial\phi/\partial x$, $v = -\partial\phi/\partial y$):
+$$u = -2y, \qquad v = -2x$$
+Continuity check: $\partial u/\partial x + \partial v/\partial y = 0 + 0 = 0$, so the flow is possible.
+
+Stream function ($u = -\partial\psi/\partial y$, $v = \partial\psi/\partial x$):
+$$-\frac{\partial\psi}{\partial y} = -2y \Rightarrow \psi = y^2 + f(x), \qquad \frac{\partial\psi}{\partial x} = -2x \Rightarrow f(x) = -x^2$$
+$$\boxed{\psi = y^2 - x^2 + C}$$
+With the other sign convention ($u = +\partial\phi/\partial x$, $u = +\partial\psi/\partial y$, $v = -\partial\psi/\partial x$) the velocities flip sign but $\psi$ comes out the same, $y^2 - x^2$. It is the flow around a stagnation point (corner flow): the streamlines are rectangular hyperbolas.`,
+            scheme: [
+              { marks: 1, for: 'Velocity components u and v from φ, continuity check' },
+              { marks: 1, for: 'Integrating to get ψ = y² − x² (+ C)' },
+            ],
+          },
+        ],
+      },
+      /* ---------------------------------------------------------------- Q2 */
+      {
+        number: 2,
+        parts: [
+          {
+            id: 'o25-2a',
+            label: 'a',
+            marks: 4,
+            co: 'CO-3',
+            prompt: md`A rough plastic pipe of 500 mm diameter and 300 m length carrying water with velocity of 3 m/s has an absolute roughness of 0.25mm and kinematic viscosity of 0.9 centistrokes (i) is the flow laminar (ii) what is the head loss in friction. Assume for laminar flow f=64/Re and for turbulent flow $\dfrac{1}{\sqrt f} = 2.0\log_{10}\left(\dfrac{R}{K}\right) + 1.74$`,
+            topicIds: ['u4-pipe-losses', 'u4-smooth-rough'],
+            answer: md`$D = 0.5$ m, $L = 300$ m, $V = 3$ m/s, $k = 0.25$ mm, $\nu = 0.9$ cSt $= 0.9\times10^{-6}$ m²/s (1 cSt = 10⁻⁶ m²/s).
+
+**(i) Laminar or not?**
+$$Re = \frac{VD}{\nu} = \frac{3\times0.5}{0.9\times10^{-6}} = 1.67\times10^{6} \gg 4000$$
+The flow is **turbulent**, so $f = 64/Re$ does not apply.
+
+**(ii) Head loss.** Pipe radius $R = D/2 = 250$ mm, so $R/k = 250/0.25 = 1000$:
+$$\frac{1}{\sqrt f} = 2.0\log_{10}(1000) + 1.74 = 6 + 1.74 = 7.74 \Rightarrow f = \frac{1}{7.74^2} = 0.0167$$
+Darcy–Weisbach:
+$$h_f = \frac{fLV^2}{2gD} = \frac{0.0167\times300\times3^2}{2\times9.81\times0.5} = \boxed{4.59\ \text{m of water}}$$
+(Because $Re$ is huge the flow is fully rough, so $f$ depends on $R/k$ only, which is why the given formula has no $Re$.)`,
+            scheme: [
+              { marks: 1, for: 'Re = VD/ν = 1.67×10⁶ and conclusion: turbulent' },
+              { marks: 1, for: 'R/k = 1000 and 1/√f = 7.74' },
+              { marks: 1, for: 'f = 0.0167' },
+              { marks: 1, for: 'h_f = fLV²/2gD = 4.59 m' },
+            ],
+          },
+          {
+            id: 'o25-2b',
+            label: 'b',
+            marks: 4,
+            co: 'CO-1',
+            prompt: md`What is manometer. Classify U tube & manometers along with utility. Also describe with diagram a differential manometer.`,
+            topicIds: ['u1-pressure-manometry'],
+            answer: md`**Manometer:** a device that measures pressure at a point (or the difference between two points) by balancing it against a column of liquid.
+
+**Classification and utility**
+- **Simple manometers** (pressure at one point):
+  - *Piezometer*: a vertical tube; only small positive liquid pressures, no gases or vacuum.
+  - *U-tube manometer*: gauge liquid (usually mercury) in a U; handles large pressures, gases and vacuum; $p = \rho_g g h_2 - \rho_1 g h_1$.
+  - *Single-column (micro) / inclined manometer*: one limb is a wide reservoir, so one reading gives the pressure; used for small pressures with higher sensitivity.
+- **Differential manometers** (pressure *difference*): *U-tube differential* (heavy gauge liquid, large differences) and *inverted U-tube* (light gauge liquid such as oil or air, small differences in water lines).
+
+**Differential manometer (U-tube).** Both limbs connect to points A and B; the lower bend holds mercury (density $\rho_g$), and the pipe liquids have densities $\rho_1$ (A side) and $\rho_2$ (B side). Equate the pressure on the datum through the lower mercury surface, where $h$ is the mercury difference:
+$$p_A + \rho_1 g\,(h + x) = p_B + \rho_g g h + \rho_2 g\,x$$
+For A and B at the same level in the same liquid ($\rho_1=\rho_2=\rho$): $p_A - p_B = g h\,(\rho_g - \rho)$.
+
+*Sketch:* a U with the left limb joined to A (liquid $\rho_1$ above the mercury) and the right limb joined to B (liquid $\rho_2$ above the mercury); the mercury stands higher in one limb by $h$, and that $h$ is what you read.`,
+            scheme: [
+              { marks: 1, for: 'Definition of a manometer' },
+              { marks: 1, for: 'Classification: simple (piezometer, U-tube, single-column) and differential' },
+              { marks: 1, for: 'Utility/range of each type' },
+              { marks: 1, for: 'Differential manometer: sketch and pressure-difference equation' },
+            ],
+          },
+        ],
+      },
+      /* ---------------------------------------------------------------- Q3 */
+      {
+        number: 3,
+        parts: [
+          {
+            id: 'o25-3a',
+            label: 'a',
+            marks: 4,
+            co: 'CO-1',
+            prompt: md`Explain the concept of center of pressure. Derive the expression for total hydrostatic pressure acting on a vertically immersed surface in a liquid and also that for the center of this pressure`,
+            topicIds: ['u1-hydrostatic-forces'],
+            answer: md`**Centre of pressure:** the point on an immersed surface through which the resultant of the hydrostatic pressure force acts. Pressure grows with depth, so it is not at the centroid but below it.
+
+**Total pressure.** Take a vertical plane surface of area $A$, centroid G at depth $\bar h$. A strip of area $dA$ at depth $h$ carries $dF = \rho g h\,dA$:
+$$F = \int\rho g h\,dA = \rho g\int h\,dA = \rho g A\bar h$$
+
+**Centre of pressure.** Moments of the strip forces about the free-surface line O–O equal the moment of $F$ acting at depth $h^*$:
+$$F h^* = \int\rho g h^2\,dA = \rho g I_O = \rho g\,(I_G + A\bar h^2)$$
+$$\boxed{h^* = \bar h + \frac{I_G}{A\bar h}}$$
+$I_G$ is the second moment of area about the horizontal axis through the centroid. Since $I_G/(A\bar h) > 0$, the centre of pressure always lies below the centroid. (For a plane inclined at θ, $h^* = \bar h + I_G\sin^2\theta/(A\bar h)$.)`,
+            scheme: [
+              { marks: 1, for: 'Concept of centre of pressure' },
+              { marks: 1, for: 'Total pressure F = ρgAh̄ by integrating over strips' },
+              { marks: 2, for: 'Moment about the free surface, parallel-axis theorem, h* = h̄ + I_G/(Ah̄)' },
+            ],
+          },
+          {
+            id: 'o25-3b',
+            label: 'b',
+            marks: 4,
+            co: 'CO-2',
+            prompt: md`What are the advantage of using Bukingham π theorm . Derive the expression of velocity through a circular orifice is a function of head causing flow, diameter of orifice, Mass density and acceleration due to gravity, and viscosity of fluid`,
+            topicIds: ['u2-dimensional'],
+            answer: md`**Advantages of the Buckingham π theorem**
+- A systematic method that needs no prior knowledge of the form of the physical law (unlike Rayleigh's method, which gets clumsy beyond four variables).
+- It reduces $n$ variables to $n - m$ dimensionless groups, so far fewer experiments are needed.
+- The groups ($Re$, $Fr$, …) are the quantities that govern model-to-prototype similarity.
+
+**Derivation.** $V = f(H, D, \rho, g, \mu)$: $n = 6$ variables. Dimensions: $V = LT^{-1}$, $H = D = L$, $\rho = ML^{-3}$, $g = LT^{-2}$, $\mu = ML^{-1}T^{-1}$, so $m = 3$ (M, L, T) and there are $6 - 3 = 3$ π terms.
+
+Repeating variables: $H$, $g$, $\rho$ (they contain M, L and T between them).
+
+- $\pi_1 = V H^a g^b\rho^c$: M gives $c = 0$; T gives $-1 - 2b = 0 \Rightarrow b = -\tfrac12$; L gives $1 + a + b = 0 \Rightarrow a = -\tfrac12$. So $\pi_1 = V/\sqrt{gH}$.
+- $\pi_2 = D/H$ (already dimensionless).
+- $\pi_3 = \mu H^a g^b\rho^c$: M gives $c = -1$; T gives $b = -\tfrac12$; L gives $-1 + a - \tfrac12 + 3 = 0 \Rightarrow a = -\tfrac32$. So $\pi_3 = \dfrac{\mu}{\rho H\sqrt{gH}}$.
+
+Then $\pi_1 = \phi(\pi_2, \pi_3)$:
+$$\boxed{V = \sqrt{gH}\;\phi\!\left[\frac DH,\ \frac{\mu}{\rho H\sqrt{gH}}\right] = \sqrt{2gH}\;\phi_1\!\left[\frac DH,\ \frac{\mu}{\rho H\sqrt{gH}}\right]}$$
+The factor $\sqrt{2gH}$ is the theoretical (Torricelli) velocity, so $\phi_1$ plays the role of the coefficient of velocity $C_v$, depending on $D/H$ and a Reynolds-type number.`,
+            scheme: [
+              { marks: 1, for: 'Advantages of the π theorem' },
+              { marks: 1, for: 'n, m and number of π terms; choice of repeating variables' },
+              { marks: 1, for: 'π₁, π₂, π₃ found by equating powers of M, L, T' },
+              { marks: 1, for: 'Final relation V = √(2gH) φ[D/H, μ/(ρH√gH)]' },
+            ],
+          },
+        ],
+      },
+      /* ---------------------------------------------------------------- Q4 */
+      {
+        number: 4,
+        parts: [
+          {
+            id: 'o25-4a',
+            label: 'a',
+            marks: 6,
+            co: 'CO-3',
+            prompt: md`An oil having viscosity 0.08 (N-sec/m²), specific weight 8829(N/m³), density 900(kg/m³), and flow rate of 5.4*10⁻³ through horizontal circular pipe of 0.12 m diameter and length 150 m. Find (i) pressure difference in 150 m length (in kN/m²) (ii) Wall shear stress (N/m²) (iii) Average and maximum velocity`,
+            topicIds: ['u3-pipe-laminar'],
+            answer: md`The exponent on the flow rate is faint in the scan; it reads $5.4\times10^{-3}$, taken as m³/s. That gives a laminar flow, which the Re check below confirms. The specific weight is not needed: $\rho g = 900\times9.81 = 8829$ N/m³ ✓.
+
+**Mean velocity:**
+$$A = \frac\pi4(0.12)^2 = 0.01131\ \text{m}^2, \qquad \bar V = \frac QA = \frac{5.4\times10^{-3}}{0.01131} = 0.4775\ \text{m/s}$$
+**Check the regime:** $Re = \dfrac{\rho\bar VD}{\mu} = \dfrac{900\times0.4775\times0.12}{0.08} = 645 < 2000$, so the flow is laminar and Hagen–Poiseuille applies.
+
+**(i) Pressure drop:**
+$$p_1 - p_2 = \frac{32\mu\bar VL}{D^2} = \frac{32\times0.08\times0.4775\times150}{0.12^2} = 12\,732\ \text{N/m}^2 = \boxed{12.73\ \text{kN/m}^2}$$
+**(ii) Wall shear stress:**
+$$\tau_0 = \frac{(p_1-p_2)}{L}\cdot\frac D4 = \frac{12\,732\times0.12}{4\times150} = \boxed{2.55\ \text{N/m}^2}$$
+**(iii) Velocities:** average $\bar V = \boxed{0.4775\ \text{m/s}}$; in laminar pipe flow the maximum is at the axis and equals twice the mean:
+$$U_{max} = 2\bar V = \boxed{0.955\ \text{m/s}}$$`,
+            scheme: [
+              { marks: 1, for: 'Area and mean velocity V = Q/A, Re check for laminar flow' },
+              { marks: 1, for: 'Hagen–Poiseuille formula chosen: Δp = 32μVL/D²' },
+              { marks: 1, for: 'Δp = 12.73 kN/m²' },
+              { marks: 1, for: 'Wall shear stress formula τ₀ = ΔpD/4L' },
+              { marks: 1, for: 'τ₀ = 2.55 N/m²' },
+              { marks: 1, for: 'Average 0.4775 m/s and maximum 2V = 0.955 m/s' },
+            ],
+          },
+          {
+            id: 'o25-4b',
+            label: 'b',
+            marks: 2,
+            co: 'CO-4',
+            prompt: md`Explain the methods for separating boundary layer in laminar and turbulent flow`,
+            topicIds: ['u5-separation'],
+            answer: md`The wording is as printed. It most likely means the methods of *preventing or controlling* boundary-layer separation, so the answer covers both the cause and the methods.
+
+**Why it separates.** Along a surface with an adverse pressure gradient ($dp/dx > 0$) the layer slows down until $(du/dy)_{y=0} = 0$ and then reverses, so the flow leaves the wall. A **laminar** layer has little momentum near the wall and separates easily. A **turbulent** layer is more energetic because of mixing, so it stays attached longer; this is why a golf ball has dimples.
+
+**Methods of control (applicable to both):**
+1. **Streamlining** the body so the pressure rises gently.
+2. **Suction** of the slow layer through slots or a porous wall.
+3. **Blowing** high-energy fluid tangentially into the layer (as with aerofoil slots and flaps).
+4. **Moving wall:** a rotating cylinder at the surface adds momentum.
+5. **Turbulence promoters** (trip wire, dimples, vortex generators) that turn a laminar layer into a turbulent one, which resists separation.`,
+            scheme: [
+              { marks: 1, for: 'Cause of separation (adverse pressure gradient) and laminar vs turbulent behaviour' },
+              { marks: 1, for: 'Methods of control: streamlining, suction, blowing, moving wall, turbulence promoters' },
+            ],
+          },
+        ],
+      },
+      /* ---------------------------------------------------------------- Q5 */
+      {
+        number: 5,
+        parts: [
+          {
+            id: 'o25-5a',
+            label: 'a',
+            marks: 4,
+            co: 'CO-3',
+            prompt: md`A nozzle of 45 mm diameter delivered a steam of water at 25 m/sec perpendicular to a plate that moves away from the jet at 8 m/sec. Find the force on plate , work done and efficiency of jet`,
+            topicIds: ['u6-jets'],
+            answer: md`$d = 0.045$ m, $V = 25$ m/s, plate velocity $u = 8$ m/s away from the jet, $\rho = 1000$ kg/m³.
+
+Jet area: $a = \dfrac\pi4(0.045)^2 = 1.590\times10^{-3}$ m².
+
+For a moving flat plate the jet strikes the plate at relative velocity $V - u$, and the mass reaching the plate per second is $\rho a(V - u)$ (the plate recedes, so less water arrives than leaves the nozzle):
+
+**Force on the plate:**
+$$F = \rho a (V-u)^2 = 1000\times1.590\times10^{-3}\times(25-8)^2 = \boxed{459.6\ \text{N}}$$
+**Work done per second (power):**
+$$W = F\,u = 459.6\times8 = \boxed{3677\ \text{W} \approx 3.68\ \text{kW}}$$
+**Efficiency:** power of the jet supplied $= \tfrac12\rho aV^3 = \tfrac12\times1000\times1.590\times10^{-3}\times25^3 = 12\,425$ W
+$$\eta = \frac{3677}{12\,425} = \frac{2u(V-u)^2}{V^3} = \boxed{29.6\%}$$`,
+            scheme: [
+              { marks: 1, for: 'Jet area and relative velocity V − u; force formula ρa(V−u)² for a moving flat plate' },
+              { marks: 1, for: 'F = 459.6 N' },
+              { marks: 1, for: 'Work done per second F·u = 3.68 kW' },
+              { marks: 1, for: 'Efficiency = work done ÷ jet kinetic energy per second = 29.6%' },
+            ],
+          },
+          {
+            id: 'o25-5b',
+            label: 'b',
+            marks: 4,
+            co: 'CO-2',
+            prompt: md`What are the methods of viscosity measurement. Explain rotating cylinder method or falling sphere method for determining the coefficient of viscosity of a liquid.`,
+            topicIds: ['u3-viscometers'],
+            answer: md`**Methods of measuring viscosity:** (1) capillary tube (Ostwald), (2) falling sphere (Stokes), (3) rotating cylinder (Couette/MacMichael), (4) efflux/orifice viscometers: Redwood, Saybolt and Engler (empirical, reading in seconds), (5) cone-and-plate.
+
+**Rotating cylinder method.** A cylinder of diameter $D$ and immersed height $h$ is held on a torsion wire inside a cup, the annular gap $t$ being small and filled with the liquid. The cup turns at $N$ rpm, so the liquid next to it moves at $u = \pi DN/60$ and the gap shear is linear:
+$$\tau = \mu\frac ut = \mu\frac{\pi DN}{60\,t}$$
+The viscous torque on the cylinder (balanced by the twist of the wire, which is measured) is $T = \tau(\pi Dh)\dfrac D2$, so
+$$\boxed{\mu = \frac{120\,T\,t}{\pi^2D^3Nh}}$$
+End effects at the bottom are neglected or corrected by calibration.
+
+**Falling sphere method (Stokes).** A small sphere of diameter $d$ and density $\rho_s$ is dropped in the liquid (density $\rho_l$). At terminal velocity $V$ the weight balances buoyancy plus Stokes drag $3\pi\mu dV$:
+$$\frac\pi6d^3\rho_sg = \frac\pi6d^3\rho_lg + 3\pi\mu dV \;\Rightarrow\; \boxed{\mu = \frac{d^2(\rho_s - \rho_l)g}{18\,V}}$$
+valid for $Re = \rho_lVd/\mu < 0.2$ (use a small sphere in a wide container; $V$ from the time to fall a marked distance).`,
+            scheme: [
+              { marks: 1, for: 'Methods of measuring viscosity listed' },
+              { marks: 3, for: 'One method explained with setup, balance of forces/torque and the working formula (both given here; the paper asks for one)' },
+            ],
+          },
+        ],
+      },
+      /* ---------------------------------------------------------------- Q6 */
+      {
+        number: 6,
+        parts: [
+          {
+            id: 'o25-6a',
+            label: 'a',
+            marks: 2,
+            co: 'CO-3',
+            prompt: md`For turbulent flows in pipes, determine the value of y at which the local velocity is equal to the mean velocity of flow`,
+            topicIds: ['u4-turbulence', 'u4-smooth-rough'],
+            answer: md`Use the velocity-defect law, with $y$ measured from the wall and $R$ the pipe radius:
+$$\frac{U_{max} - u}{u_*} = 5.75\log_{10}\frac Ry$$
+The mean velocity satisfies $\dfrac{U_{max} - \bar V}{u_*} = 3.75$. Setting the local velocity $u = \bar V$:
+$$5.75\log_{10}\frac Ry = 3.75 \Rightarrow \log_{10}\frac Ry = 0.652 \Rightarrow \frac Ry = 4.49$$
+$$\boxed{y = 0.223\,R}$$
+So the local velocity equals the mean velocity at about 0.223 R from the wall, i.e. 0.777 R from the axis (a pitot tube placed there reads the mean velocity).`,
+            scheme: [
+              { marks: 1, for: 'Velocity-defect law and the mean-velocity relation (U_max − V̄)/u* = 3.75' },
+              { marks: 1, for: 'Equating to get y = 0.223 R' },
+            ],
+          },
+          {
+            id: 'o25-6b',
+            label: 'b',
+            marks: 6,
+            co: 'CO-1',
+            prompt: md`Explain metacenter and metacentric height. Explain how metacentric height is determined analytical and experimentally`,
+            topicIds: ['u1-buoyancy-stability'],
+            answer: md`**Metacentre (M):** when a floating body is tilted through a small angle, the centre of buoyancy moves from B to B₁. The vertical line through B₁ meets the original vertical axis through B and G at **M**, the metacentre: the point about which the body oscillates.
+
+**Metacentric height GM:** the distance from the centre of gravity G to M. The body is **stable** if M is above G ($GM > 0$), **neutral** if $GM = 0$, **unstable** if M is below G ($GM < 0$). The righting couple is $W\cdot GM\sin\theta$.
+
+**Analytical method.** Tilt the body through a small θ. A wedge emerges on one side and an equal wedge is immersed on the other. A strip of the water-line plane at distance $x$ from the axis, area $dA$, sweeps volume $x\theta\,dA$, so the extra buoyancy is $\rho g x\theta\,dA$. The couple formed by the two wedges is
+$$\int\rho g\,x\theta\,dA\cdot x = \rho g\theta\int x^2dA = \rho g\theta I$$
+where $I$ is the second moment of area of the water-line plane about the axis of tilt. This shifts the buoyant force $\rho gV$ from B to B₁ by $BM\,\theta$:
+$$\rho gV\,BM\,\theta = \rho g\theta I \;\Rightarrow\; BM = \frac IV, \qquad \boxed{GM = \frac IV - BG}$$
+with $V$ the volume of liquid displaced.
+
+**Experimental method.** A known weight $w$ placed on the deck is moved across through a distance $x$. The vessel (total weight $W$, including $w$) heels to a new equilibrium angle θ, read from a plumb line over a scale. The shift of weight causes a moment $w\,x$, balanced by the righting moment $W\cdot GM\tan\theta$:
+$$\boxed{GM = \frac{w\,x}{W\tan\theta}}$$`,
+            scheme: [
+              { marks: 1, for: 'Metacentre defined with a sketch of B, B₁, G, M' },
+              { marks: 1, for: 'Metacentric height and the stability conditions' },
+              { marks: 2, for: 'Analytical: wedge couple, BM = I/V, GM = I/V − BG' },
+              { marks: 2, for: 'Experimental: moving a weight, heel angle θ, GM = wx/(W tanθ)' },
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ]
