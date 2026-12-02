@@ -8,7 +8,7 @@
  *  - any KaTeX expression that does not parse (throwOnError: true)
  *  - units or topics with no content
  *  - papers that do not match the official marking scheme exactly (questions, parts, marks,
- *    CO tags, either/or), part schemes that do not sum to the part's marks, unknown topicIds
+ *    CO tags, either/or) unless an official paper declares its own `format`, part schemes that do not sum to the part's marks, unknown topicIds
  */
 import katex from 'katex'
 
@@ -143,11 +143,14 @@ const KINDS = ['official', 'generated', 'predicted'] as const
 KINDS.forEach((k) => PAPERS.some((p) => p.kind === k) || fail(`no ${k} paper`))
 if (SCHEME_TOTAL !== 40) fail(`scheme totals ${SCHEME_TOTAL}, expected 40`)
 
-function checkPart(part: PaperPart, expected: { label: string; marks: number; co: string }, where: string) {
+/** `expected` is the 2024 scheme's slot, or null for a paper with its own `format` (only structure is checked). */
+function checkPart(part: PaperPart, expected: { label: string; marks: number; co: string } | null, where: string) {
   claim(part.id, `paper part ${where}`)
-  if (part.label !== expected.label) fail(`${where}: label "${part.label}", scheme says "${expected.label}"`)
-  if (part.marks !== expected.marks) fail(`${where}: ${part.marks} marks, scheme says ${expected.marks}`)
-  if (part.co !== expected.co) fail(`${where}: ${part.co}, scheme says ${expected.co}`)
+  if (expected) {
+    if (part.label !== expected.label) fail(`${where}: label "${part.label}", scheme says "${expected.label}"`)
+    if (part.marks !== expected.marks) fail(`${where}: ${part.marks} marks, scheme says ${expected.marks}`)
+    if (part.co !== expected.co) fail(`${where}: ${part.co}, scheme says ${expected.co}`)
+  } else if (!(part.marks > 0)) fail(`${where}: ${part.marks} marks`)
   const sum = part.scheme.reduce((s, x) => s + x.marks, 0)
   if (Math.abs(sum - part.marks) > 1e-9) fail(`${where}: marking scheme sums to ${sum}, part is worth ${part.marks}`)
   if (part.scheme.some((x) => !(x.marks > 0) || !x.for.trim())) fail(`${where}: empty or zero-mark scheme line`)
@@ -164,6 +167,22 @@ PAPERS.forEach((paper) => {
     fail(`${paper.id}: every generated part needs a bookRef`)
   if (paper.kind === 'predicted' && paper.questions.some((q) => [...q.parts, ...(q.orPart ? [q.orPart] : [])].some((p) => !p.alignsWith)))
     fail(`${paper.id}: every predicted part needs alignsWith`)
+  if (paper.format) {
+    // Own layout (e.g. Nov 2025: six questions, attempt any five). Every question must carry the
+    // same marks, so "best N" is well defined, and N of them must add up to the printed maximum.
+    if (paper.kind !== 'official') fail(`${paper.id}: only an official paper may set its own format`)
+    const totals = paper.questions.map((q) => q.parts.reduce((s, p) => s + p.marks, 0))
+    if (new Set(totals).size !== 1) fail(`${paper.id}: questions are worth ${totals.join(', ')}, expected equal marks`)
+    if (totals[0] * paper.format.attempt !== paper.format.maxMarks)
+      fail(`${paper.id}: ${paper.format.attempt} questions of ${totals[0]} = ${totals[0] * paper.format.attempt}, header says ${paper.format.maxMarks}`)
+    if (paper.format.attempt > paper.questions.length) fail(`${paper.id}: attempt ${paper.format.attempt} of ${paper.questions.length} questions`)
+    paper.questions.forEach((q, i) => {
+      if (q.number !== i + 1) fail(`${paper.id}: question ${i + 1} is numbered ${q.number}`)
+      q.parts.forEach((p) => checkPart(p, null, `${paper.id} Q${q.number}(${p.label})`))
+      if (q.orPart) checkPart(q.orPart, null, `${paper.id} Q${q.number}(or)`)
+    })
+    return
+  }
   if (paper.questions.length !== PAPER_SCHEME.length) fail(`${paper.id}: ${paper.questions.length} questions, scheme has ${PAPER_SCHEME.length}`)
   PAPER_SCHEME.forEach((sq, i) => {
     const q = paper.questions[i]

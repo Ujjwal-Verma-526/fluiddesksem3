@@ -211,10 +211,27 @@ export interface PaperQuestion {
   orPart?: PaperPart
 }
 
+/**
+ * A paper whose layout differs from the November 2024 scheme (e.g. Nov 2025: six questions,
+ * "attempt any five"). Papers without a `format` must match PAPER_SCHEME exactly.
+ */
+export interface PaperFormat {
+  /** how many of the questions a candidate answers; the best ones count */
+  attempt: number
+  /** marks the paper is out of (attempt × marks per question) */
+  maxMarks: number
+  /** the instruction lines printed on the paper, word for word */
+  note: string[]
+  /** course title as printed, when it differs from PAPER_HEADER */
+  course?: string
+}
+
 export interface Paper {
   id: string
   kind: PaperKind
   title: string
+  /** set only for papers that do not follow the 2024 scheme */
+  format?: PaperFormat
   /** one-line description shown in lists */
   blurb: string
   /** e.g. "November 2024" for the official paper */

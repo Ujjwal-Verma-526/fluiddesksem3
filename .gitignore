@@ -3,3 +3,4 @@ dist
 .work
 source/*.pdf
 *.local
+source/*.jpeg

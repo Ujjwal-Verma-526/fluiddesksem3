@@ -38,11 +38,46 @@ export const PAPER_PARTS = PAPERS.flatMap((paper) =>
   paper.questions.flatMap((q) => (q.orPart ? [...q.parts, q.orPart] : q.parts).map((part) => ({ paper, question: q.number, part }))),
 )
 
+/** Label printed before a part, e.g. "(a)"; empty for an OR alternative. */
+export const partLabel = (p: PaperPart): string => (p.label && p.label !== 'or' ? `(${p.label})` : '')
+
+/** Which official papers examined a topic, for the topic page. Practice papers are left out: they were not asked. */
+export function papersOfTopic(topicId: string): { paper: Paper; question: number; part: PaperPart }[] {
+  return PAPER_PARTS.filter((x) => x.paper.kind === 'official' && x.part.topicIds.includes(topicId))
+}
+
+/**
+ * "Attempt any N" papers: every question is compulsory-looking but only the best `attempt`
+ * count. Unmarked questions score 0 and are not counted as marked.
+ */
+function attemptAnyScore(paper: Paper, marks: Record<string, number>, attempt: number): { awarded: number; marked: number; max: number } {
+  const perQuestion = paper.questions.map((q) => {
+    const parts = q.orPart ? [...q.parts, q.orPart] : q.parts
+    const markedParts = parts.filter((p) => marks[p.id] !== undefined)
+    return {
+      awarded: markedParts.reduce((s, p) => s + marks[p.id], 0),
+      of: markedParts.reduce((s, p) => s + p.marks, 0),
+      full: q.parts.reduce((s, p) => s + p.marks, 0),
+    }
+  })
+  const best = perQuestion
+    .filter((q) => q.of > 0)
+    .sort((a, b) => b.awarded - a.awarded)
+    .slice(0, attempt)
+  const questionMax = Math.max(...perQuestion.map((q) => q.full))
+  return {
+    awarded: best.reduce((s, q) => s + q.awarded, 0),
+    marked: best.reduce((s, q) => s + q.of, 0),
+    max: questionMax * attempt,
+  }
+}
+
 /**
  * Self-awarded score for a paper. In a question with an either/or, only the better of the
  * last part and its alternative counts, because a candidate answers one of them.
  */
 export function paperScore(paper: Paper, marks: Record<string, number>): { awarded: number; marked: number; max: number } {
+  if (paper.format) return attemptAnyScore(paper, marks, paper.format.attempt)
   let awarded = 0
   let marked = 0
   let max = 0

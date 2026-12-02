@@ -34,9 +34,9 @@ export function PapersPage() {
   return (
     <div>
       <PageHeader eyebrow="Papers" title="End-term papers">
-        Every paper here follows the official November 2024 marking scheme: five questions of 8 marks, 40 in all, in 3 hours. The parts are 3 · 2 · 3, 3 · 3 · 2,
-        3 · 3 · 2, 3 · 2 · 3 and 4 · 4 (or 4), with the same CO tags. Study a paper with answers on demand, or sit it against a 3-hour clock and mark yourself
-        afterwards.
+        The generated and predicted papers follow the official November 2024 marking scheme: five questions of 8 marks, 40 in all, in 3 hours. The parts are
+        3 · 2 · 3, 3 · 3 · 2, 3 · 3 · 2, 3 · 2 · 3 and 4 · 4 (or 4), with the same CO tags. The November 2025 paper is laid out differently (six questions of 8,
+        answer any five) and is kept exactly as printed. Study a paper with answers on demand, or sit it against a 3-hour clock and mark yourself afterwards.
       </PageHeader>
 
       <div role="tablist" aria-label="Paper section" className="mb-3 flex flex-wrap gap-1 rounded-lg border border-rule bg-surface p-0.5 sm:inline-flex">
@@ -75,7 +75,7 @@ export function PapersPage() {
                   </div>
                   <p className="text-[13.5px] leading-relaxed text-ink-2">{p.blurb}</p>
                   <div className="mt-auto flex flex-wrap items-center gap-3 text-xs text-muted">
-                    <span className="num">40 marks · 3 h</span>
+                    <span className="num">{p.format?.maxMarks ?? 40} marks · 3 h</span>
                     {sc.marked > 0 && (
                       <span className="num text-ink">
                         self-marked {sc.awarded}/{sc.marked}
@@ -102,7 +102,7 @@ export function PapersPage() {
             </div>
           ))}
         </dl>
-        <p className="mt-2 text-xs text-muted">The paper prints only the CO tags. These meanings are inferred from which questions carry each tag.</p>
+        <p className="mt-2 text-xs text-muted">The paper prints only the CO tags. These meanings are inferred from the November 2024 paper. The November 2025 paper tags its questions differently (for example its jet question is CO-3), so for that paper go by the topic, not the tag.</p>
       </section>
     </div>
   )
@@ -226,13 +226,13 @@ function PaperSheet({ paper, locked, showAll }: { paper: Paper; locked: boolean;
           {paper.session ? ` · ${paper.session}` : ''}
         </div>
         <h1 className="mt-2 text-[22px] font-semibold leading-tight tracking-[-0.01em] text-ink sm:text-[26px]">{paper.title}</h1>
-        <div className="mt-1 text-[14px] text-ink-2">{PAPER_HEADER.course}</div>
+        <div className="mt-1 text-[14px] text-ink-2">{paper.format?.course ?? PAPER_HEADER.course}</div>
         <div className="num mt-3 flex justify-between text-[13px] text-ink-2">
           <span>Time: {PAPER_HEADER.time}</span>
-          <span>Max. Marks: {PAPER_HEADER.maxMarks}</span>
+          <span>Max. Marks: {paper.format?.maxMarks ?? PAPER_HEADER.maxMarks}</span>
         </div>
         <div className="mt-4 rounded-md border border-rule-strong px-4 py-2 text-left text-[13.5px] text-ink">
-          <b>Note:</b> {PAPER_HEADER.note.join(' ')}
+          <b>Note:</b> {(paper.format?.note ?? PAPER_HEADER.note).join(' ')}
         </div>
       </header>
       <ol className="divide-y divide-rule">
