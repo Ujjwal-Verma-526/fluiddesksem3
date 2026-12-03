@@ -6,6 +6,7 @@ import * as mt from './meters'
 import * as vs from './viscous'
 import * as bl from './boundary'
 import * as mc from './machines'
+import * as pp from './papers'
 
 export interface DiagramEntry {
   meta: DiagramMeta
@@ -28,6 +29,8 @@ const defs: Record<string, Def> = {
   'flow-net-3xy': { title: 'Flow net for ψ = 3xy', topicId: 'u1-potential-functions', kind: 'computed', caption: 'Stream lines xy = const and equipotentials x² − y² = const cut at right angles: flow into a 90° corner with a stagnation point at the origin (the 2024 Q5(a) flow, Bansal’s sign convention u = −3x, v = 3y).', Render: km.FlowNet3xy },
   'simple-flows': { title: 'Elementary potential flows', topicId: 'u1-simple-flows', kind: 'qualitative', caption: 'Uniform flow, source, sink, free vortex and doublet: the building blocks that are superposed for flow past bodies.', Render: km.SimpleFlows },
   'vortex-profiles': { title: 'Forced and free vortex surfaces', topicId: 'u1-simple-flows', kind: 'computed', caption: 'Forced vortex: paraboloid z = ω²r²/2g. Free vortex: z = H − C²/(2gr²), plunging near the axis.', Render: st.VortexProfiles },
+
+  'tank-manometer-2023': { title: 'Tank and tube with a mercury manometer', topicId: 'u1-pressure-manometry', kind: 'recreated', caption: 'Figure of May 2023 Q2(a), redrawn from the paper: the free surface is 4 m above the 5 cm tube, the water leg of the U-tube is 75 cm and the mercury stands 15 cm higher in the open limb.', Render: pp.TankManometer2023 },
 
   /* ---------- Unit 2 ---------- */
   'system-cv': { title: 'System and control volume', topicId: 'u2-system-rtt', kind: 'qualitative', caption: 'The control volume stays fixed; the system (a fixed mass) moves through it. The Reynolds transport theorem relates the two.', Render: km.SystemCV },

@@ -132,7 +132,7 @@ This is the pressure coefficient $C_p = 0.556$: the inlet sits in a region of pr
           marks: 4,
           prompt: md`Water flows from a very large tank through a 5-cm diameter tube. The liquid in the manometer is mercury. Estimate the velocity in the pipe and the rate of discharge from the tank. (Assume the flow is frictionless.)
 
-*Figure: a large tank with its free surface 4 m above the tube; a 5-cm tube leaves the tank, with a mercury U-tube manometer fitted to it. The water leg from the tube down to the mercury is 75 cm, and the mercury surface in the open limb is 15 cm higher than in the water limb.*`,
+![Figure for Q2(a)](diagram:tank-manometer-2023)`,
           topicIds: ['u1-pressure-manometry', 'u2-euler-bernoulli'],
           answer: md`**Reading of the figure (stated assumption).** The water leg between the tube and the mercury is 75 cm long, the open mercury limb stands 15 cm above the mercury surface in the water limb, and the 4 m is measured from the free surface to the tube axis.
 
