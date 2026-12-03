@@ -1,11 +1,12 @@
 import type { Paper, PaperKind, PaperPart } from '../types'
 import { OFFICIAL_PAPERS } from './official'
+import { OFFICIAL_2023 } from './official-2023'
 import { GENERATED_PAPERS } from './generated'
 import { PREDICTED_PAPERS } from './predicted'
 
 export { PAPER_SCHEME, PAPER_HEADER, CO_LABEL, SCHEME_TOTAL } from './scheme'
 
-export const PAPERS: Paper[] = [...OFFICIAL_PAPERS, ...GENERATED_PAPERS, ...PREDICTED_PAPERS]
+export const PAPERS: Paper[] = [OFFICIAL_2023, ...OFFICIAL_PAPERS, ...GENERATED_PAPERS, ...PREDICTED_PAPERS]
 
 export const PAPER_KIND_META: Record<PaperKind, { label: string; blurb: string }> = {
   official: {
@@ -54,10 +55,13 @@ function attemptAnyScore(paper: Paper, marks: Record<string, number>, attempt: n
   const perQuestion = paper.questions.map((q) => {
     const parts = q.orPart ? [...q.parts, q.orPart] : q.parts
     const markedParts = parts.filter((p) => marks[p.id] !== undefined)
+    // "Any N parts" questions: only the N best-marked parts count, as the examiner would take them.
+    const pick = paper.format?.partsPerQuestion
+    const counted = pick ? [...markedParts].sort((a, b) => marks[b.id] - marks[a.id]).slice(0, pick) : markedParts
     return {
-      awarded: markedParts.reduce((s, p) => s + marks[p.id], 0),
-      of: markedParts.reduce((s, p) => s + p.marks, 0),
-      full: q.parts.reduce((s, p) => s + p.marks, 0),
+      awarded: counted.reduce((s, p) => s + marks[p.id], 0),
+      of: counted.reduce((s, p) => s + p.marks, 0),
+      full: pick ? pick * q.parts[0].marks : q.parts.reduce((s, p) => s + p.marks, 0),
     }
   })
   const best = perQuestion
