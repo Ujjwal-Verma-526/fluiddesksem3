@@ -171,7 +171,16 @@ PAPERS.forEach((paper) => {
     // Own layout (e.g. Nov 2025: six questions, attempt any five). Every question must carry the
     // same marks, so "best N" is well defined, and N of them must add up to the printed maximum.
     if (paper.kind !== 'official') fail(`${paper.id}: only an official paper may set its own format`)
-    const totals = paper.questions.map((q) => q.parts.reduce((s, p) => s + p.marks, 0))
+    const pick = paper.format.partsPerQuestion
+    if (pick !== undefined) {
+      // "Any N parts": parts of one question are worth the same, and there are more than N to choose from.
+      paper.questions.forEach((q) => {
+        if (new Set(q.parts.map((p) => p.marks)).size !== 1) fail(`${paper.id} Q${q.number}: parts carry unequal marks`)
+        if (q.parts.length <= pick) fail(`${paper.id} Q${q.number}: ${q.parts.length} parts, nothing to choose between for any ${pick}`)
+        if (q.orPart) fail(`${paper.id} Q${q.number}: an either/or cannot combine with any-${pick}-parts`)
+      })
+    }
+    const totals = paper.questions.map((q) => (pick !== undefined ? pick * q.parts[0].marks : q.parts.reduce((s, p) => s + p.marks, 0)))
     if (new Set(totals).size !== 1) fail(`${paper.id}: questions are worth ${totals.join(', ')}, expected equal marks`)
     if (totals[0] * paper.format.attempt !== paper.format.maxMarks)
       fail(`${paper.id}: ${paper.format.attempt} questions of ${totals[0]} = ${totals[0] * paper.format.attempt}, header says ${paper.format.maxMarks}`)

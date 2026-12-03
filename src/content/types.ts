@@ -189,7 +189,8 @@ export interface PaperPart {
   /** "a", "b", "c" — or "or" for the alternative of an either/or part */
   label: string
   marks: number
-  co: CO
+  /** course outcome as printed on the paper; omitted when the paper prints no CO tags (May 2023) */
+  co?: CO
   /** question text, markdown */
   prompt: string
   /** topics this part examines (links into the study material) */
@@ -224,6 +225,15 @@ export interface PaperFormat {
   note: string[]
   /** course title as printed, when it differs from PAPER_HEADER */
   course?: string
+  /** header lines as printed, when they differ from PAPER_HEADER */
+  semester?: string
+  programme?: string
+  exam?: string
+  /**
+   * "Answer any N parts from each question" (May 2023: any two of three). Every part of a question
+   * carries equal marks, only the N best-marked parts count, and `maxMarks` = attempt × N × part marks.
+   */
+  partsPerQuestion?: number
 }
 
 export interface Paper {
