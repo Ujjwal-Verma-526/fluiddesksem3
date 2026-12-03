@@ -107,7 +107,7 @@ $$\boxed{\theta = \int_0^\delta\frac{u}{U}\left(1-\frac{u}{U}\right)dy}$$
 
 Bernoulli between the free stream and the inlet:
 $$p_\infty + \tfrac12\rho V_\infty^2 = p + \tfrac12\rho V^2$$
-$$p - p_\infty = \tfrac12\rho\,(V_\infty^2 - V^2) = \tfrac12(1.23)(25.0^2 - 16.67^2) = \boxed{\approx 214\ \text{Pa (gage)}}$$
+$$p - p_\infty = \tfrac12\rho\,(V_\infty^2 - V^2) = \tfrac12(1.23)(25.0^2 - 16.67^2) = \boxed{214\ \text{Pa (gage)}}$$
 With atmospheric pressure of 101.325 kPa the absolute static pressure at the inlet is about 101.54 kPa.
 
 **As a fraction of the free-stream dynamic pressure** $\tfrac12\rho V_\infty^2 = 0.5(1.23)(625) = 384$ Pa:
@@ -456,7 +456,7 @@ For a horizontal pipe of constant diameter (Darcy–Weisbach), $\Delta p = f\dfr
 $$L = \frac{2D\,\Delta p}{f\rho V^2} = \frac{2(1.23)(7.925\times10^6)}{0.0170(930)(2.49)^2} \approx 1.99\times10^5\ \text{m} \;\Rightarrow\; \boxed{L_{max} \approx 199\ \text{km}}$$
 
 **Power at each station.** The pump adds $\Delta p$ to the whole flow:
-$$P_{hyd} = Q\,\Delta p = 2.96(7.925\times10^6) = 23.5\ \text{MW}, \qquad P = \frac{P_{hyd}}{\eta} = \frac{23.5}{0.85} = \boxed{\approx 27.6\ \text{MW}}$$
+$$P_{hyd} = Q\,\Delta p = 2.96(7.925\times10^6) = 23.5\ \text{MW}, \qquad P = \frac{P_{hyd}}{\eta} = \frac{23.5}{0.85} = \boxed{27.6\ \text{MW}}$$
 (The result assumes level ground, so there is no elevation term; the friction head lost per station equals the pump head.)`,
           scheme: [
             { marks: 1, for: 'V = 2.49 m/s, Re = 1.7 × 10⁵, e/D = 1.22 × 10⁻⁴' },
