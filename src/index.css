@@ -36,6 +36,8 @@
   --fill: rgba(14, 107, 115, 0.08);
   --water: rgba(14, 107, 115, 0.16);
   --hl: #fff1a8;
+  --chart-5: #7a5aa6;
+  --chart-6: #2f65a8;
   --shadow: 0 1px 2px rgba(18, 26, 28, 0.05), 0 2px 8px rgba(18, 26, 28, 0.04);
   color-scheme: light;
 }
@@ -62,6 +64,8 @@
     --fill: rgba(92, 194, 200, 0.1);
     --water: rgba(92, 194, 200, 0.2);
     --hl: #4a4220;
+    --chart-5: #b79ae0;
+    --chart-6: #7fb0ea;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
     color-scheme: dark;
   }
@@ -88,6 +92,8 @@
   --fill: rgba(92, 194, 200, 0.1);
   --water: rgba(92, 194, 200, 0.2);
   --hl: #4a4220;
+  --chart-5: #b79ae0;
+  --chart-6: #7fb0ea;
   --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
   color-scheme: dark;
 }

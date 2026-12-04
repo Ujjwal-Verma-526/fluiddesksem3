@@ -3,6 +3,7 @@ import { Link, NavLink, useLocation } from 'react-router-dom'
 import {
   BookOpen,
   Calculator,
+  ChartColumn,
   ChevronRight,
   FileText,
   FlaskConical,
@@ -30,7 +31,8 @@ const NAV = [
   { to: '/formulas', label: 'Formula sheet', icon: Calculator },
   { to: '/diagrams', label: 'Diagrams', icon: Shapes },
   { to: '/revision', label: 'Revision', icon: Repeat },
-  { to: '/papers', label: 'Papers', icon: FileText },
+  { to: '/papers', label: 'Papers', icon: FileText, end: true },
+  { to: '/papers/insights', label: 'Paper insights', icon: ChartColumn },
 ]
 
 function UnitTree({ onNavigate }: { onNavigate: () => void }) {

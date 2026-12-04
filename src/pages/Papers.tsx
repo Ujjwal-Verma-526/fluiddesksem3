@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams, useSearchParams } from 'react-router-dom'
-import { ArrowLeft, ArrowRight, Eye, EyeOff, FileText, Play, Printer, RotateCcw, Square, Timer } from 'lucide-react'
+import { ArrowLeft, ArrowRight, ChartColumn, Eye, EyeOff, FileText, Play, Printer, RotateCcw, Square, Timer } from 'lucide-react'
 import { CO_LABEL, PAPER_HEADER, PAPER_KIND_META, getPaper, paperScore, papersOfKind, partsOf } from '../content/papers'
 import { getTopic } from '../content'
 import type { CO, Paper, PaperKind, PaperPart, PaperQuestion } from '../content/types'
@@ -36,7 +36,7 @@ export function PapersPage() {
       <PageHeader eyebrow="Papers" title="End-term papers">
         The generated and predicted papers follow the official November 2024 marking scheme: five questions of 8 marks, 40 in all, in 3 hours. The parts are
         3 · 2 · 3, 3 · 3 · 2, 3 · 3 · 2, 3 · 2 · 3 and 4 · 4 (or 4), with the same CO tags. The November 2025 paper is laid out differently (six questions of 8,
-        answer any five) and is kept exactly as printed. The May 2023 paper is older still: five questions, answer any two of the three parts in each, and it prints no CO tags. Study a paper with answers on demand, or sit it against a 3-hour clock and mark yourself afterwards.
+        answer any five) and is kept exactly as printed. The Nov/Dec 2026 paper is different again: five compulsory questions, each a 4-mark theory part plus a 4-mark numerical, with a Bloom level printed beside every CO tag. The May 2023 paper is older still: five questions, answer any two of the three parts in each, and it prints no CO tags. Study a paper with answers on demand, or sit it against a 3-hour clock and mark yourself afterwards.
       </PageHeader>
 
       <div role="tablist" aria-label="Paper section" className="mb-3 flex flex-wrap gap-1 rounded-lg border border-rule bg-surface p-0.5 sm:inline-flex">
@@ -53,7 +53,11 @@ export function PapersPage() {
           </button>
         ))}
       </div>
-      <p className="mb-8 max-w-3xl text-sm text-muted">{PAPER_KIND_META[kind].blurb}</p>
+      <p className="mb-4 max-w-3xl text-sm text-muted">{PAPER_KIND_META[kind].blurb}</p>
+      <Link to="/papers/insights" className="mb-8 inline-flex items-center gap-2 rounded-lg border border-rule bg-surface px-3.5 py-2 text-sm text-ink hover:border-rule-strong">
+        <ChartColumn size={15} className="text-cool" aria-hidden /> Paper insights: compare papers, toughness, predicted class average
+        <ArrowRight size={13} aria-hidden />
+      </Link>
 
       {list.length === 0 ? (
         <Empty title="No papers in this section yet" />
@@ -288,6 +292,11 @@ function PartBlock({ part, locked, showAll }: { part: PaperPart; locked: boolean
           {part.co && (
             <span className="rounded px-1.5 py-0.5 text-muted" title={CO_LABEL[part.co]}>
               [{part.co}]
+            </span>
+          )}
+          {part.level && (
+            <span className="rounded px-1.5 py-0.5 text-muted" title="Bloom level as printed on the paper: L2 understand, L3 apply, L4 analyse">
+              [{part.level}]
             </span>
           )}
         </div>
