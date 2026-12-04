@@ -1,12 +1,13 @@
 import type { Paper, PaperKind, PaperPart } from '../types'
 import { OFFICIAL_PAPERS } from './official'
 import { OFFICIAL_2023 } from './official-2023'
+import { OFFICIAL_2026 } from './official-2026'
 import { GENERATED_PAPERS } from './generated'
 import { PREDICTED_PAPERS } from './predicted'
 
 export { PAPER_SCHEME, PAPER_HEADER, CO_LABEL, SCHEME_TOTAL } from './scheme'
 
-export const PAPERS: Paper[] = [OFFICIAL_2023, ...OFFICIAL_PAPERS, ...GENERATED_PAPERS, ...PREDICTED_PAPERS]
+export const PAPERS: Paper[] = [OFFICIAL_2023, ...OFFICIAL_PAPERS, OFFICIAL_2026, ...GENERATED_PAPERS, ...PREDICTED_PAPERS]
 
 export const PAPER_KIND_META: Record<PaperKind, { label: string; blurb: string }> = {
   official: {

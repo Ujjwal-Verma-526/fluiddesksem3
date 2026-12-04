@@ -29,7 +29,7 @@ export function Dashboard() {
   const paperLine =
     marked.length > 0
       ? `${marked.length} of ${PAPERS.length} papers self-marked · open the papers`
-      : `${PAPERS.length} end-term papers on the 2024 scheme · sit one`
+      : `${PAPERS.length} end-term papers, answers and marking · sit one`
 
   return (
     <div>

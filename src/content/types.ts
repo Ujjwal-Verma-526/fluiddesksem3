@@ -191,6 +191,8 @@ export interface PaperPart {
   marks: number
   /** course outcome as printed on the paper; omitted when the paper prints no CO tags (May 2023) */
   co?: CO
+  /** Bloom level as printed on the paper, e.g. "L3"; omitted when the paper prints none */
+  level?: 'L1' | 'L2' | 'L3' | 'L4' | 'L5' | 'L6'
   /** question text, markdown */
   prompt: string
   /** topics this part examines (links into the study material) */
